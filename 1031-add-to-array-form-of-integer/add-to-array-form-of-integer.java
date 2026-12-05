@@ -12,13 +12,10 @@ class Solution {
                 i--;
             }
 
-            result.add(k % 10);
+            result.addFirst(k % 10);
             k /= 10;
         }
 
-        Collections.reverse(result);
-
         return result;
-
     }
 }
