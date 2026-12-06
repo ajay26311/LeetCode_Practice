@@ -1,23 +1,20 @@
 class Solution {
     public String[] uncommonFromSentences(String s1, String s2) {
+        HashMap<String, Integer> map = new HashMap<>();
         String arr[] = (s1 + " " + s2).split(" ");
-        String result[] = new String[arr.length];
 
-        int k = 0;
-        for (int i = 0; i < arr.length; i++) {
-            int count = 0;
-            for (int j = 0; j < arr.length; j++) {
-                if (arr[i].equals(arr[j])) {
-                    count++;
-                }
-            }
+        for (String word : arr) {
+            map.put(word, map.getOrDefault(word, 0) + 1);
+        }
 
-            if (count == 1) {
-                result[k] = arr[i];
-                k++;
+        ArrayList<String> list = new ArrayList<>();
+
+        for (String word : map.keySet()) {
+            if (map.get(word) == 1) {
+                list.add(word);
             }
         }
 
-        return java.util.Arrays.copyOf(result, k);
+        return list.toArray(new String[0]);
     }
 }
